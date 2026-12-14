@@ -21,3 +21,7 @@ Vercel-compatible conversion foundation for the AquaLink Bacolod City water stat
 
 ## Remaining conversion work
 Vendor onboarding/management, full admin dashboard, order lifecycle, complaint threads, file storage, and legacy MySQL data import still need to be ported and tested. The legacy PHP files are retained in the repository history/source archive and are not executed by Vercel.
+
+
+## Production conversion
+The full hosted conversion uses Next.js + Supabase + Vercel. See [Production setup and migration guide](docs/PRODUCTION_SETUP.md) for administrator bootstrap, data migration from the local MySQL database, storage, and deployment notes. Public registration creates customer accounts only; station applications require administrator approval.
