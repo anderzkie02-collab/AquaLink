@@ -6,7 +6,7 @@ import {supabase} from "@/lib/supabase";
 type Profile={user_id:string;role:string;display_name:string};
 type Station={id:number;name:string;owner_name:string;email:string;phone:string;address:string;city:string;services:string;hours:string;price_per_gallon:number;is_open:boolean;latitude:number;longitude:number;registration_status:string;account_status:string;user_id:string;business_permit_number:string};
 type Order={id:number;reference_number:string;customer_id:number;station_id:number;water_type:string;quantity:number;delivery_address:string;amount:number;status:string;scheduled_time:string|null;note:string|null;created_at:string;customer_user_id:string;vendor_user_id:string;stations?:{name:string}};
-type Inquiry={id:number;reference_number:string;customer_name:string;customer_email:string;station_id:number;category:string;message:string;status:string;admin_response:string|null;created_at:string};
+type Inquiry={id:number;customer_id:number|null;reference_number:string;customer_name:string;customer_email:string;station_id:number;category:string;message:string;status:string;admin_response:string|null;created_at:string};
 const statuses=["pending","accepted","scheduled","out-for-delivery","delivered","rejected","cancelled"];
 const money=(n:number)=>"₱"+Number(n||0).toFixed(2);
 export default function Dashboard(){
