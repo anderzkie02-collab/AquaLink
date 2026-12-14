@@ -24,7 +24,7 @@ export default function Dashboard(){
   const {data:p}=await supabase.from("account_profiles").select("*").eq("user_id",u.id).maybeSingle(); setProfile(p as Profile|null);
   const {data:c}=await supabase.from("customers").select("*").eq("user_id",u.id).maybeSingle();setCustomer(c);
   const {data:st}=await supabase.from("stations").select("*").eq("user_id",u.id).maybeSingle();setStation(st as Station|null);
-  const {data:pub}=await supabase.from("stations").select("id,name,address,city,services,hours,price_per_gallon,is_open,latitude,longitude,registration_status,account_status,user_id,owner_name,email,phone,business_permit_number").eq("city","Bacolod City").eq("registration_status","approved").eq("account_status","active").order("name");setStations((pub||[]) as Station[]);
+  const stationQuery=supabase.from("stations").select("id,name,address,city,services,hours,price_per_gallon,is_open,latitude,longitude,registration_status,account_status,user_id,owner_name,email,phone,business_permit_number").eq("city","Bacolod City").order("name"); const {data:pub}=p?.role==="admin"?await stationQuery:await stationQuery.eq("registration_status","approved").eq("account_status","active");setStations((pub||[]) as Station[]);
   const {data:o}=await supabase.from("orders").select("*,stations(name)").order("created_at",{ascending:false});setOrders((o||[]) as Order[]);
   const {data:i}=await supabase.from("inquiries").select("*").order("created_at",{ascending:false});setInquiries((i||[]) as Inquiry[]);
   const {data:n}=await supabase.from("notifications").select("*").order("created_at",{ascending:false}).limit(30);setNotices(n||[]);
